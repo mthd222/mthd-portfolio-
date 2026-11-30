@@ -3,7 +3,7 @@ import Icon from './Icons.jsx'
 import Logo from './Logo.jsx'
 
 const proof = [
-  { value: `${experience.length}`, label: 'Security internships', detail: 'SOC, SIEM & XDR' },
+  { value: `${experience.length}`, label: 'Security internships', detail: 'SOC, XDR & infrastructure' },
   { value: education[0]?.score?.replace('CGPA ', '') || '9.56 / 10', label: 'MCA CGPA', detail: 'Silver medalist' },
   { value: '10K+', label: 'Packets analysed', detail: 'Published research' },
   { value: `${projects.length}`, label: 'Documented builds', detail: 'Offence + defence' },
@@ -18,7 +18,7 @@ export default function Hero() {
         <div className="hero-copy">
           <div className="availability-pill hero-rise">
             <span aria-hidden="true" />
-            Open to cybersecurity opportunities
+            Open to full-time cybersecurity roles
           </div>
 
           <p className="hero-kicker hero-rise">Cybersecurity practitioner · Offensive testing · Detection engineering</p>
@@ -32,7 +32,7 @@ export default function Hero() {
 
           <p className="hero-deck hero-rise">
             I find where systems break, prove the impact responsibly, and turn the evidence into stronger
-            controls—from web application testing to SOC and XDR engineering.
+            controls—from web application testing to SOC, XDR and network infrastructure.
           </p>
 
           <div className="identity-line hero-rise" aria-label="Professional identity">

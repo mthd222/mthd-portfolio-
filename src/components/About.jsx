@@ -18,9 +18,9 @@ export default function About() {
         <Reveal className="brief-copy" delay={1}>
           <h2 id="briefing-title">Security work should be explainable, reproducible, and useful.</h2>
           <p>
-            I work across the defensive and offensive sides of cybersecurity: learning enterprise protection
-            and vulnerability-management platforms, building Wazuh-based SOC and XDR capabilities, and testing
-            web applications and networks in controlled environments.
+            I work across the defensive and offensive sides of cybersecurity: administering network
+            infrastructure such as Active Directory, DHCP, DNS and routing, building Wazuh-based SOC and XDR
+            capabilities, and testing web applications and networks in controlled environments.
           </p>
           <p>
             My strongest work combines hands-on validation with structured communication—capturing evidence,

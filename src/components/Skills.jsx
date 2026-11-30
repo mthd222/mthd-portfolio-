@@ -3,9 +3,12 @@ import { Section, Reveal } from './Section.jsx'
 const CAPABILITIES = [
   {
     level: 'Professional exposure',
-    title: 'SOC & detection engineering',
-    context: 'Applied during cybersecurity internships and controlled SOC lab work.',
-    skills: ['Wazuh SIEM / XDR', 'TrendMicro', 'Qualys', 'Log correlation', 'Alert triage', 'Detection logic'],
+    title: 'SOC, detection & infrastructure',
+    context: 'Applied across two internships: SOC and XDR work at Midevops, network infrastructure at Giniminds.',
+    skills: [
+      'Wazuh SIEM / XDR', 'TrendMicro', 'Qualys', 'Log correlation', 'Detection logic',
+      'Active Directory', 'DHCP / DNS', 'Routing & switching',
+    ],
   },
   {
     level: 'Built & validated',
@@ -35,7 +38,7 @@ const CAPABILITIES = [
     level: 'Developing depth',
     title: 'Red team craft',
     context: 'Continuing hands-on development through labs, research, and purpose-built projects.',
-    skills: ['Privilege escalation', 'Post-exploitation', 'Exploit scripting', 'Active Directory basics', 'CTFs'],
+    skills: ['Privilege escalation', 'Post-exploitation', 'Exploit scripting', 'Red team exercises', 'CTFs'],
   },
 ]
 

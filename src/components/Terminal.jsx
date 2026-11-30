@@ -114,7 +114,7 @@ function runCommand(raw) {
       triggerResumeDownload()
       return [
         { text: `wget ${window.location.origin}/Milan_Tej_Resume.pdf`, cls: 'text-shell-ink' },
-        { text: 'Milan_Tej_Resume.pdf   100%[==========>] 164K', cls: 'text-lime' },
+        { text: 'Milan_Tej_Resume.pdf   100%[==========>] 78K', cls: 'text-lime' },
         { text: "'Milan_Tej_Resume.pdf' saved. Check your downloads folder.", cls: 'text-udp' },
       ]
     case 'nmap':
