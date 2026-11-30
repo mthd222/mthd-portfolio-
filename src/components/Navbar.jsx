@@ -98,8 +98,8 @@ export default function Navbar() {
           <Logo />
         </a>
 
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5">
+        <nav aria-label="Sections" className="hidden xl:block">
+          <ul className="flex items-center">
             {SECTIONS.map(({ id, label, tint }, index) => {
               const current = active === id
               return (
@@ -108,7 +108,7 @@ export default function Navbar() {
                     href={`#${id}`}
                     aria-current={current ? 'true' : undefined}
                     style={tintStyle(tint)}
-                    className={`nav-link block px-2.5 py-2 text-[0.8125rem] font-medium transition-colors ${
+                    className={`nav-link block px-1.5 py-2 text-[0.75rem] font-medium transition-colors ${
                       current ? 'tinted' : 'hover:bg-ink/8'
                     }`}
                   >
@@ -126,7 +126,7 @@ export default function Navbar() {
           onClick={toggleShift}
           aria-label={night ? 'Switch to day shift (light colours)' : 'Switch to night shift (dark colours)'}
           title={night ? 'Day shift' : 'Night shift'}
-          className="icon-button grid h-11 w-11 place-items-center transition-colors hover:bg-ink/8"
+          className="icon-button grid h-11 w-11 shrink-0 place-items-center transition-colors hover:bg-ink/8"
         >
           <Icon name={night ? 'sun' : 'moon'} />
         </button>
@@ -134,7 +134,7 @@ export default function Navbar() {
         <a
           href="/Milan_Tej_Resume.pdf"
           download="Milan_Tej_Resume.pdf"
-          className="btn btn-solid !min-h-11 !px-4 !py-2 max-sm:!hidden"
+          className="btn btn-solid shrink-0 !w-auto !min-h-11 !px-4 !py-2 max-sm:!hidden"
         >
           <Icon name="download" size={18} />
           Resume
@@ -146,7 +146,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="icon-button grid h-11 w-11 place-items-center transition-colors hover:bg-ink/8 lg:hidden"
+          className="icon-button grid h-11 w-11 shrink-0 place-items-center transition-colors hover:bg-ink/8 xl:hidden"
         >
           <Icon name={open ? 'close' : 'menu'} />
         </button>
@@ -156,7 +156,7 @@ export default function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Sections"
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule xl:hidden"
         >
           <ul className="mx-auto grid max-w-6xl gap-0.5 px-5 py-3 sm:grid-cols-2 sm:px-8">
             {SECTIONS.map(({ id, label, tint }, index) => (
