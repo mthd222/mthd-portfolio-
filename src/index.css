@@ -333,9 +333,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .motion-sequence p { margin: 0.12rem 0 0; color: var(--color-muted); font-size: 0.78rem; line-height: 1.35; }
 .motion-sequence i { color: color-mix(in srgb, var(--tint) 72%, var(--color-muted)); font-family: var(--font-mono); font-size: 0.6rem; font-style: normal; letter-spacing: 0.08em; }
 .motion-figure { min-width: 0; margin: 0; }
-.motion-screen { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--tint) 38%, var(--color-rule)); background: #08070d; box-shadow: 0 2.5rem 7rem var(--shadow); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
-.motion-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 5%, transparent), transparent 28%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.025); }
-.motion-screen video { display: block; width: 100%; aspect-ratio: 1280 / 760; background: #08070d; object-fit: cover; }
+/* Night: no frame. The reel's edges dissolve into the page, over a faint glow in
+   the section colour, so the scene reads as part of the backdrop. */
+.motion-screen { position: relative; isolation: isolate; margin-inline: calc(-1 * clamp(0.75rem, 3vw, 3rem)); }
+.motion-screen::before { content: ""; position: absolute; inset: 8% 6%; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--tint) 16%, transparent), transparent 70%); filter: blur(24px); }
+.motion-screen video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 760;
+  object-fit: cover;
+  background: transparent;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent), linear-gradient(180deg, transparent, #000 19%, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent), linear-gradient(180deg, transparent, #000 19%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+/* Day: a dark scene can't fade into light paper, so it sits in a framed screen instead. */
+:root[data-shift="day"] .motion-screen { overflow: hidden; margin-inline: 0; border: 1px solid color-mix(in srgb, var(--tint) 38%, var(--color-rule)); background: #08070d; box-shadow: 0 2.5rem 7rem var(--shadow); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+:root[data-shift="day"] .motion-screen::before { content: none; }
+:root[data-shift="day"] .motion-screen video { -webkit-mask-image: none; mask-image: none; }
+.motion-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: -0.6rem -0.6rem -0.6rem 0; padding: 0 0.6rem; border: 0; background: transparent; color: var(--color-ink); font: inherit; font-weight: 700; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; transition: color 180ms ease; }
+.motion-toggle:hover { color: var(--tint); }
+.motion-toggle svg { color: var(--tint); }
 .motion-play { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; grid-template-columns: auto auto; align-items: center; gap: 0.1rem 0.7rem; min-width: 12.5rem; min-height: 4.2rem; padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--tint) 62%, white); background: color-mix(in srgb, var(--color-paper) 82%, transparent); color: var(--color-ink); text-align: left; translate: -50% -50%; backdrop-filter: blur(14px); cursor: pointer; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
 .motion-play:hover { background: var(--tint); color: var(--accent-ink); transform: translateY(-2px); }
 .motion-play svg { grid-row: 1 / 3; color: var(--tint); }
@@ -346,6 +365,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .motion-corner { position: absolute; z-index: 1; width: 3.2rem; height: 3.2rem; pointer-events: none; opacity: 0.68; }
 .motion-corner-top { left: 0.85rem; top: 0.85rem; border-left: 1px solid var(--tint); border-top: 1px solid var(--tint); }
 .motion-corner-bottom { right: 0.85rem; bottom: 0.85rem; border-right: 1px solid var(--cyan); border-bottom: 1px solid var(--cyan); }
+:root:not([data-shift="day"]) .motion-corner { display: none; }
 .motion-screen.is-playing .motion-corner { opacity: 0.24; }
 .motion-figure figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0.15rem 0; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.06em; }
 

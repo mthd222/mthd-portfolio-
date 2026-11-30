@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Section, Reveal } from './Section.jsx'
+import { prefersReducedMotion } from '../motion.js'
 import Icon from './Icons.jsx'
 
 const CHAPTERS = [
@@ -9,12 +10,41 @@ const CHAPTERS = [
   { code: 'HARDEN', title: 'Secure by design', detail: 'Feed evidence back into stronger controls.' },
 ]
 
+// Browsers only allow autoplay for muted video; the reel has no audio track anyway.
+const shouldAutoplay = () => !prefersReducedMotion() && !navigator.connection?.saveData
+
 export default function MotionReel() {
   const videoRef = useRef(null)
+  const userPaused = useRef(false)
   const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(false)
+
+  // Plays while the reel is on screen and stops when it scrolls away, unless
+  // the visitor paused it themselves.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !shouldAutoplay() || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!userPaused.current) video.play().catch(() => {})
+        } else if (!video.paused) {
+          video.pause()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
 
   const play = () => {
+    userPaused.current = false
     videoRef.current?.play().catch(() => {})
+  }
+  const pause = () => {
+    userPaused.current = true
+    videoRef.current?.pause()
   }
 
   return (
@@ -46,20 +76,23 @@ export default function MotionReel() {
           <div className={`motion-screen ${playing ? 'is-playing' : ''}`}>
             <video
               ref={videoRef}
-              controls
+              muted
+              loop
               playsInline
+              disablePictureInPicture
               preload="metadata"
               poster="/mthd-active-defense-poster.jpg"
-              onPlay={() => setPlaying(true)}
+              onPlay={() => {
+                setPlaying(true)
+                setStarted(true)
+              }}
               onPause={() => setPlaying(false)}
-              onEnded={() => setPlaying(false)}
               aria-label="MTHD active defense cybersecurity motion brief"
             >
               <source src="/mthd-active-defense.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
             </video>
 
-            {!playing && (
+            {!started && (
               <button type="button" className="motion-play" onClick={play} aria-label="Play active defense video">
                 <Icon name="play" size={25} />
                 <span>Play field reel</span>
@@ -72,7 +105,10 @@ export default function MotionReel() {
           </div>
           <figcaption>
             <span>CONCEPT REEL / NO LIVE TELEMETRY</span>
-            <span>H.264 · 1280 × 760</span>
+            <button type="button" className="motion-toggle" onClick={playing ? pause : play}>
+              <Icon name={playing ? 'pause' : 'play'} size={14} />
+              {playing ? 'Pause reel' : 'Play reel'}
+            </button>
           </figcaption>
         </Reveal>
       </div>
