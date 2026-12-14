@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-mthd.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Vertex Campus Network: Leaf-Spine Lab Report | Milan Tej H D (MTHD)</title>
+    <meta name="description" content="Project report by Milan Tej H D (MTHD): a secure, redundant enterprise campus network joined to a leaf-spine data center in Cisco Packet Tracer. Topology, addressing, full switch configs, packet flows, failure tests and troubleshooting." />
+    <meta name="author" content="Milan Tej H D" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0d0b14" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://www.mthd222.in/projects/vertex-campus/" />
+    <script src="/shift.js"></script>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.mthd222.in/projects/vertex-campus/" />
+    <meta property="og:site_name" content="MTHD Security Portfolio" />
+    <meta property="og:title" content="Vertex Campus Network: Leaf-Spine Lab Report" />
+    <meta property="og:description" content="A secure, redundant campus network with a leaf-spine data center, built and broken on purpose in Cisco Packet Tracer." />
+    <meta property="og:image" content="https://www.mthd222.in/projects/vertex-campus/img/topology-final.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vertex Campus Network: Leaf-Spine Lab Report" />
+    <meta name="twitter:image" content="https://www.mthd222.in/projects/vertex-campus/img/topology-final.png" />
+
+    <script type="module" src="/src/report/report.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="report-top">
+      <div class="report-top-in">
+        <a href="/" class="logo-link" aria-label="MTHD, back to the portfolio">
+          <span class="brand-lockup">
+            <svg class="brand-logo" viewBox="0 0 256 64" aria-hidden="true" focusable="false">
+              <path class="brand-code-frame" d="M24 12H10v40h14M232 12h14v40h-14" />
+              <text class="brand-code-label" x="8" y="9">01</text>
+              <text class="brand-code-label brand-code-label-end" x="224" y="61">RUN</text>
+              <path class="brand-letter brand-letter-accent" d="M34 49V15h9l14 16 14-16h9v34h-9V29L57 44 43 29v20Z" />
+              <path class="brand-letter brand-letter-core" d="M84 15h36v9h-13v25H97V24H84Z" />
+              <path class="brand-letter brand-letter-core" d="M124 15h10v12h15V15h10v34h-10V36h-15v13h-10Z" />
+              <path class="brand-letter brand-letter-accent" fill-rule="evenodd" d="M166 15h18c18 0 28 6 28 17s-10 17-28 17h-18Zm10 9v16h8c11 0 18-2 18-8s-7-8-18-8Z" />
+              <path class="brand-trace" d="M18 32h13m49 0h8m24 0h16m29 0h13m40 0h28" />
+              <path class="brand-circuit" d="M30 21h-8v-7M30 43h-8v7M216 20h9v-6h8M216 44h9v6h8" />
+              <circle class="brand-node" cx="22" cy="14" r="2.5" />
+              <circle class="brand-node brand-node-secondary" cx="233" cy="14" r="2.5" />
+              <circle class="brand-node brand-node-tertiary" cx="22" cy="50" r="2.5" />
+              <circle class="brand-node brand-node-secondary" cx="233" cy="50" r="2.5" />
+            </svg>
+          </span>
+        </a>
+        <a href="/#projects" class="top-link">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          <span>All case files</span>
+        </a>
+        <button type="button" class="icon-button shift-toggle" data-shift-toggle aria-label="Switch colours">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </button>
+        <a href="/projects/vertex-campus/Vertex_Campus_Project_Report.pdf" download class="btn btn-solid top-pdf">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
+          PDF report
+        </a>
+      </div>
+      <div class="scan-progress" aria-hidden="true"></div>
+    </header>
+
+    <section class="report-hero" aria-labelledby="report-title">
+      <div class="report-hero-in">
+        <div class="report-hero-copy">
+          <p class="hero-pill"><span></span>CASE FILE / NET-11 · NETWORK INFRASTRUCTURE</p>
+          <h1 id="report-title">Secure campus network <em>+ leaf-spine data center</em></h1>
+          <p class="report-deck">Built and tested end to end in Cisco Packet Tracer for the fictional Vertex Technologies. HR loads the web app by name, Finance reaches the database, Guest is blocked, and the network recovers on its own when a link, a distribution switch or a whole spine goes down.</p>
+          <dl class="report-meta">
+            <div><dt>Author</dt><dd>Milan Tej H D</dd></div>
+            <div><dt>Built</dt><dd>10–14 Dec 2026</dd></div>
+            <div><dt>Tooling</dt><dd>Cisco Packet Tracer</dd></div>
+            <div><dt>File</dt><dd>Enterprise_Campus_Leaf_Spine.pkt</dd></div>
+          </dl>
+          <div class="report-actions">
+            <a href="#summary" class="btn btn-solid">Read the report</a>
+            <a href="/projects/vertex-campus/Vertex_Campus_Project_Report.pdf" download class="btn">Download PDF</a>
+            <a href="/#projects" class="btn btn-quiet">Back to case files</a>
+          </div>
+        </div>
+        <figure class="topology-panel">
+          <figcaption class="panel-head"><span>FINAL TOPOLOGY</span><span>9 SWITCHES · 3 SERVERS · 12 PCs</span></figcaption>
+          <img src="/projects/vertex-campus/img/topology-final.png" width="1296" height="590" alt="Final Packet Tracer topology: SPINE-01 and SPINE-02 meshed to LEAF-01 and LEAF-02; INFRA-SRV01 and APP-SRV01 on LEAF-01, DB-SRV01 on LEAF-02; DIST-01 and DIST-02 joined by two links; ACCESS-01, 02, 03 each uplinked to both; PCs, two 7960 IP phones and a disconnected ROGUE-SWITCH" />
+        </figure>
+      </div>
+    </section>
+
+    <nav class="report-nav" aria-label="Report sections">
+      <div class="report-nav-in"><a href="#summary"><span>01</span>Summary</a><a href="#scenario"><span>02</span>Scenario</a><a href="#design"><span>03</span>Design</a><a href="#devices"><span>04</span>Devices &amp; ports</a><a href="#addressing"><span>05</span>Addressing</a><a href="#build"><span>06</span>Build</a><a href="#flows"><span>07</span>Packet flows</a><a href="#results"><span>08</span>Results</a><a href="#troubleshooting"><span>09</span>Troubleshooting</a><a href="#compare"><span>10</span>Comparisons</a><a href="#open"><span>11</span>Open items</a><a href="#configs"><span>12</span>Full configs</a><a href="#glossary"><span>13</span>Full forms</a></div>
+    </nav>
+
+<main id="main">
+<section class="band" id="summary"><div class="in">
+ <header class="sec-head"><span class="sec-num">01</span><p class="sec-kicker">VERTEX CAMPUS / SUMMARY</p><h2>The core build is complete and every headline test passed</h2></header>
+ <p>The lab went from nine unconfigured switches to a working two-part network: a three-tier campus for 12 employee PCs and two IP phones, and a routed leaf-spine fabric for three servers. Each feature was configured, then broken on purpose and checked again. A short list of items is marked as untested or limited by the simulator.</p>
+ <div class="figs">
+  <div><b>9</b><span>switches, plus one rogue test switch</span></div>
+  <div><b>11</b><span><abbr title="Virtual Local Area Networks">VLANs</abbr>, including voice, parking and native</span></div>
+  <div><b>6</b><span>routed /30 links in <abbr title="Open Shortest Path First">OSPF</abbr> area 0</span></div>
+  <div><b>5</b><span>failure scenarios survived</span></div>
+  <div><b>11</b><span>real faults diagnosed and fixed</span></div>
+ </div>
+
+ <p class="note">Every abbreviation is written out in full in the <a href="#glossary">full forms</a> section. Hover a dotted word to see its full form.</p>
+</div></section>
+
+<section class="band alt" id="scenario"><div class="in">
+ <header class="sec-head"><span class="sec-num">02</span><p class="sec-kicker">VERTEX CAMPUS / SCENARIO</p><h2>Vertex needed to replace a flat, fragile office network</h2></header>
+ <div class="grid2">
+  <div>
+   <p>Vertex Technologies is expanding its Bengaluru office to 150 staff on three floors. The old network was one unmanaged broadcast domain. That caused heavy broadcast traffic, no separation between departments, unknown devices reaching internal systems, outages whenever a switch or uplink failed, and no secure way to manage or troubleshoot the switches.</p>
+   <p>The brief was to redesign the switching infrastructure using Cisco Packet Tracer only. Twelve PCs stand in for the 150 employees. A small leaf-spine data center was added to show the modern server-side design next to the traditional campus. Features Packet Tracer cannot run are marked as theory.</p>
+   <h3>Department sizing</h3>
+   <div class="scroll"><table><thead><tr><th>Department</th><th>Staff</th><th>VLAN</th><th>Lab PCs</th></tr></thead><tbody>
+    <tr><td>Human Resources</td><td>25</td><td>10</td><td>3</td></tr>
+    <tr><td>Information Technology</td><td>40</td><td>20</td><td>2</td></tr>
+    <tr><td>Finance</td><td>30</td><td>30</td><td>3</td></tr>
+    <tr><td>Operations</td><td>55</td><td>40</td><td>2</td></tr>
+    <tr><td>Guest</td><td>Variable</td><td>50</td><td>2</td></tr>
+    <tr><td>Data center servers</td><td>—</td><td>60, 61</td><td>3 servers</td></tr>
+    <tr><td>Network management</td><td>Admins</td><td>99</td><td>—</td></tr>
+   </tbody></table></div>
+  </div>
+  <div>
+   <h3>Acceptance criteria</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Requirement</th><th>Result</th></tr></thead><tbody>
+    <tr><td>Same VLAN works across different switches</td><td class="ok">Met</td></tr>
+    <tr><td>Departments can reach each other where allowed</td><td class="ok">Met</td></tr>
+    <tr><td>Guests cannot reach internal resources</td><td class="ok">Met</td></tr>
+    <tr><td>Losing a distribution switch does not cut users off</td><td class="ok">Met</td></tr>
+    <tr><td>Losing an EtherChannel member does not cut users off</td><td class="ok">Met</td></tr>
+    <tr><td>Unauthorized devices are restricted</td><td class="ok">Met</td></tr>
+    <tr><td>Admins manage switches over SSH</td><td class="part">Configured; final v2 check pending</td></tr>
+    <tr><td>Configs, troubleshooting and tests documented</td><td class="ok">This report</td></tr>
+   </tbody></table></div>
+   <h3>Project roadmap (13 phases)</h3>
+   <ol class="roadmap">
+    <li>Switching infrastructure: IOS CLI, hostnames, interfaces</li><li>Separate departments: VLANs, access ports</li><li>Extend VLANs: 802.1Q trunks, DTP, native VLAN</li><li>Prevent loops: STP, PVST+, Rapid PVST+</li><li>Bandwidth and redundancy: EtherChannel (LACP, PAgP)</li><li>Department communication: SVIs, inter-VLAN routing</li><li>Gateway redundancy: HSRP</li><li>VLAN distribution: VTP server, client, transparent</li><li>Stop unauthorized connections: port security, BPDU Guard</li><li>Restrict access: ACLs</li><li>Secure management: SSH, CDP, LLDP, management VLAN</li><li>Monitor and troubleshoot: interface errors, MAC tables</li><li>Test availability: switch, link and spine failure</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="design"><div class="in">
+ <header class="sec-head"><span class="sec-num">03</span><p class="sec-kicker">VERTEX CAMPUS / DESIGN</p><h2>Two designs side by side: a switched campus and a routed fabric</h2></header>
+ <div class="grid2">
+  <div>
+   <p>The <b>campus</b> has access and distribution layers. Every access switch has one uplink to each distribution switch, so either one can fail. VLANs ride 802.1Q trunks and Rapid PVST+ blocks loops. An LACP EtherChannel joins the two distribution switches, and HSRP gives each VLAN a shared virtual gateway.</p>
+   <p>The <b>data center</b> is leaf-spine: every leaf connects to every spine with a routed link, so spanning tree has nothing to block. OSPF learns two equal-cost paths through the two spines and keeps working if one spine goes down. VXLAN, EVPN and Cisco ACI are out of scope in Packet Tracer.</p>
+   <p>The two halves meet on two routed links: DIST-01 to LEAF-01 and DIST-02 to LEAF-02. OSPF area 0 runs across all six Layer 3 switches.</p>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Feature</th><th>Campus</th><th>Leaf-spine</th></tr></thead><tbody>
+   <tr><td>Layers</td><td>Access, distribution</td><td>Leaf, spine</td></tr>
+   <tr><td>Uplinks</td><td>VLAN trunks (Layer 2)</td><td>Routed /30 (Layer 3)</td></tr>
+   <tr><td>Loop prevention</td><td>Rapid PVST+</td><td>Routing, no STP</td></tr>
+   <tr><td>Link redundancy</td><td>Dual uplinks, LACP</td><td>Full mesh</td></tr>
+   <tr><td>Gateway redundancy</td><td>HSRP</td><td>OSPF ECMP</td></tr>
+   <tr><td>Serves</td><td>Employees, phones</td><td>Servers</td></tr>
+  </tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band" id="devices"><div class="in">
+ <header class="sec-head"><span class="sec-num">04</span><p class="sec-kicker">VERTEX CAMPUS / DEVICES &amp; PORTS</p><h2>Every device, port and cable</h2></header>
+ <h3>Devices</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Model</th><th>Names</th><th>Count</th><th>IOS (from LLDP)</th></tr></thead><tbody>
+  <tr><td>Spine</td><td>Catalyst 3560-24PS</td><td>SPINE-01, SPINE-02</td><td>2</td><td>C3560 12.2(37)SE1</td></tr>
+  <tr><td>Leaf</td><td>Catalyst 3560-24PS</td><td>LEAF-01, LEAF-02</td><td>2</td><td>C3560 12.2(37)SE1</td></tr>
+  <tr><td>Distribution</td><td>Catalyst 3560-24PS</td><td>DIST-01 (primary), DIST-02</td><td>2</td><td>C3560 12.2(37)SE1</td></tr>
+  <tr><td>Access</td><td>Catalyst 2960-24TT</td><td>ACCESS-01, 02, 03 (floors 1–3)</td><td>3</td><td>C2960 15.0(2)SE4</td></tr>
+  <tr><td>Servers</td><td>Server-PT</td><td>INFRA-SRV01, APP-SRV01, DB-SRV01</td><td>3</td><td>—</td></tr>
+  <tr><td>PCs</td><td>PC-PT</td><td>HR, IT, FIN, OPS, GUEST</td><td>12</td><td>—</td></tr>
+  <tr><td>IP phones</td><td>Cisco 7960</td><td>HR-PHONE01, IP Phone1 (IT)</td><td>2</td><td>—</td></tr>
+  <tr><td>Test switch</td><td>Catalyst 2960-24TT</td><td>ROGUE-SWITCH (now unplugged)</td><td>1</td><td>—</td></tr>
+ </tbody></table></div>
+ <p class="note">Test PCs AUTHORIZED-PC (10.10.10.x, sticky MAC 00E0.B0A1.A1A7) and UNAUTHORIZED-PC (10.10.10.15, MAC 0002.162D.2DD7) were added for the port-security tests and later removed.</p>
+
+ <h3>Switch-to-switch cabling</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>From</th><th>Port</th><th>To</th><th>Port</th><th>Cable</th><th>Runs as</th></tr></thead><tbody>
+  <tr><td>SPINE-01</td><td>Gi0/1</td><td>LEAF-01</td><td>Gi0/1</td><td>Copper cross-over</td><td>Routed 10.255.0.0/30</td></tr>
+  <tr><td>SPINE-01</td><td>Gi0/2</td><td>LEAF-02</td><td>Gi0/1</td><td>Copper cross-over</td><td>Routed 10.255.0.4/30</td></tr>
+  <tr><td>SPINE-02</td><td>Gi0/1</td><td>LEAF-01</td><td>Gi0/2</td><td>Copper cross-over</td><td>Routed 10.255.0.8/30</td></tr>
+  <tr><td>SPINE-02</td><td>Gi0/2</td><td>LEAF-02</td><td>Gi0/2</td><td>Copper cross-over</td><td>Routed 10.255.0.12/30</td></tr>
+  <tr><td>LEAF-01</td><td>Fa0/24</td><td>DIST-01</td><td>Fa0/24</td><td>Copper cross-over</td><td>Routed 10.255.0.16/30</td></tr>
+  <tr><td>LEAF-02</td><td>Fa0/24</td><td>DIST-02</td><td>Fa0/24</td><td>Copper cross-over</td><td>Routed 10.255.0.20/30</td></tr>
+  <tr><td>DIST-01</td><td>Gi0/1</td><td>DIST-02</td><td>Gi0/1</td><td>Copper cross-over</td><td>Po1 member (LACP)</td></tr>
+  <tr><td>DIST-01</td><td>Gi0/2</td><td>DIST-02</td><td>Gi0/2</td><td>Copper cross-over</td><td>Po1 member (LACP)</td></tr>
+  <tr><td>DIST-01</td><td>Fa0/1</td><td>ACCESS-01</td><td>Fa0/23</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+  <tr><td>DIST-02</td><td>Fa0/1</td><td>ACCESS-01</td><td>Fa0/24</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+  <tr><td>DIST-01</td><td>Fa0/2</td><td>ACCESS-02</td><td>Fa0/23</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+  <tr><td>DIST-02</td><td>Fa0/2</td><td>ACCESS-02</td><td>Fa0/24</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+  <tr><td>DIST-01</td><td>Fa0/3</td><td>ACCESS-03</td><td>Fa0/23</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+  <tr><td>DIST-02</td><td>Fa0/3</td><td>ACCESS-03</td><td>Fa0/24</td><td>Copper cross-over</td><td>802.1Q trunk</td></tr>
+ </tbody></table></div>
+ <p class="note">The access uplinks use FastEthernet because each distribution switch's only two Gigabit ports are reserved for Po1.</p>
+
+ <h3>End devices</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Switch · port</th><th>VLAN</th><th>IP address</th><th>Gateway</th><th>Notes</th></tr></thead><tbody>
+  <tr><td>HR-PC01</td><td>ACCESS-01 · Fa0/1</td><td>10</td><td>10.10.10.11/24</td><td>10.10.10.1</td><td>Behind HR-PHONE01; MAC 0010.11AC.90CB</td></tr>
+  <tr><td>HR-PHONE01</td><td>ACCESS-01 · Fa0/1</td><td>70 (voice)</td><td>DHCP</td><td>10.10.70.1</td><td>Cisco 7960</td></tr>
+  <tr><td>HR-PC02</td><td>ACCESS-01 · Fa0/2</td><td>10</td><td>10.10.10.12 → DHCP 10.10.10.100</td><td>10.10.10.1</td><td>DHCP test client; MAC 0002.1724.D951</td></tr>
+  <tr><td>IT-PC01</td><td>ACCESS-01 · Fa0/3</td><td>20</td><td>10.10.20.11/24</td><td>10.10.20.1</td><td>Allowed to SSH</td></tr>
+  <tr><td>OPS-PC01</td><td>ACCESS-01 · Fa0/4</td><td>40</td><td>10.10.40.11/24</td><td>10.10.40.1</td><td></td></tr>
+  <tr><td>FIN-PC01</td><td>ACCESS-02 · Fa0/1</td><td>30</td><td>10.10.30.11/24</td><td>10.10.30.1</td><td></td></tr>
+  <tr><td>FIN-PC02</td><td>ACCESS-02 · Fa0/2</td><td>30</td><td>10.10.30.12/24</td><td>10.10.30.1</td><td></td></tr>
+  <tr><td>IT-PC02</td><td>ACCESS-02 · Fa0/3</td><td>20</td><td>10.10.20.12/24</td><td>10.10.20.1</td><td>Behind IP Phone1</td></tr>
+  <tr><td>IP Phone1</td><td>ACCESS-02 · Fa0/3</td><td>70 (voice)</td><td>DHCP</td><td>10.10.70.1</td><td>Cisco 7960</td></tr>
+  <tr><td>OPS-PC02</td><td>ACCESS-02 · Fa0/4</td><td>40</td><td>10.10.40.12/24</td><td>10.10.40.1</td><td></td></tr>
+  <tr><td>HR-PC03</td><td>ACCESS-03 · Fa0/1</td><td>10</td><td>10.10.10.13/24</td><td>10.10.10.1</td><td>Cross-floor VLAN test</td></tr>
+  <tr><td>FIN-PC03</td><td>ACCESS-03 · Fa0/2</td><td>30</td><td>10.10.30.13/24</td><td>10.10.30.1</td><td></td></tr>
+  <tr><td>GUEST-PC01</td><td>ACCESS-03 · Fa0/3</td><td>50</td><td>10.10.50.11/24</td><td>10.10.50.1</td><td>ACL test client</td></tr>
+  <tr><td>GUEST-PC02</td><td>ACCESS-03 · Fa0/4</td><td>50</td><td>10.10.50.12/24</td><td>10.10.50.1</td><td></td></tr>
+  <tr><td>INFRA-SRV01</td><td>LEAF-01 · Fa0/1</td><td>60</td><td>10.10.60.10/24</td><td>10.10.60.1</td><td>DHCP and DNS</td></tr>
+  <tr><td>APP-SRV01</td><td>LEAF-01 · Fa0/2</td><td>60</td><td>10.10.60.20/24</td><td>10.10.60.1</td><td>HTTP (app.vertex.lab)</td></tr>
+  <tr><td>DB-SRV01</td><td>LEAF-02 · Fa0/1</td><td>61</td><td>10.10.61.10/24</td><td>10.10.61.1</td><td>Database stand-in</td></tr>
+ </tbody></table></div>
+ <p class="note">FIN-PC02, FIN-PC03 and OPS-PC02 follow the .11/.12/.13 pattern of the addressing plan; their exact addresses don't appear in a screenshot.</p>
+
+ <h3>Port roles on each access switch</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ports</th><th>Mode</th><th>VLAN</th><th>Protection</th><th>State</th></tr></thead><tbody>
+  <tr><td>Fa0/1–4</td><td>Access</td><td>Department (+ voice 70 on phone ports)</td><td>PortFast, BPDU Guard, port security (sticky, max 1; max 3 on phone ports)</td><td>Up</td></tr>
+  <tr><td>Fa0/5–22, Gi0/1–2</td><td>Access</td><td>998 PARKING</td><td>Description UNUSED-PARKING-PORT</td><td>Shut down</td></tr>
+  <tr><td>Fa0/23</td><td>Trunk</td><td>Native 999; allowed 10,20,30,40,50,70,99,999</td><td>DTP off</td><td>To DIST-01</td></tr>
+  <tr><td>Fa0/24</td><td>Trunk</td><td>Native 999; allowed 10,20,30,40,50,70,99,999</td><td>DTP off</td><td>To DIST-02</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band alt" id="addressing"><div class="in">
+ <header class="sec-head"><span class="sec-num">05</span><p class="sec-kicker">VERTEX CAMPUS / ADDRESSING</p><h2>One addressing rule makes every IP readable at a glance</h2></header>
+ <p>Every department gets 10.10.<i>VLAN</i>.0/24. In each subnet <b>.1</b> is the shared HSRP gateway the PCs use, <b>.2</b> is DIST-01 and <b>.3</b> is DIST-02. User PCs start at <b>.11</b>, DHCP leases at <b>.100</b>. Switch-to-switch routed links use 10.255.0.x/30, where each /30 holds exactly two usable addresses, one per end. Router IDs use 10.255.255.x.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>VLAN</th><th>Name</th><th>Subnet</th><th>Gateway (VIP)</th><th>DIST-01 / DIST-02</th><th>STP root · HSRP active</th></tr></thead><tbody>
+  <tr><td>10</td><td>HR</td><td>10.10.10.0/24</td><td>10.10.10.1</td><td>.2 / .3</td><td>DIST-01</td></tr>
+  <tr><td>20</td><td>IT</td><td>10.10.20.0/24</td><td>10.10.20.1</td><td>.2 / .3</td><td>DIST-01</td></tr>
+  <tr><td>30</td><td>FINANCE</td><td>10.10.30.0/24</td><td>10.10.30.1</td><td>.2 / .3</td><td>DIST-02</td></tr>
+  <tr><td>40</td><td>OPERATIONS</td><td>10.10.40.0/24</td><td>10.10.40.1</td><td>.2 / .3</td><td>DIST-02</td></tr>
+  <tr><td>50</td><td>GUEST</td><td>10.10.50.0/24</td><td>10.10.50.1</td><td>.2 / .3</td><td>DIST-02</td></tr>
+  <tr><td>60</td><td>SERVERS</td><td>10.10.60.0/24</td><td>10.10.60.1 (LEAF-01 SVI)</td><td>—</td><td>—</td></tr>
+  <tr><td>61</td><td>DATABASE</td><td>10.10.61.0/24</td><td>10.10.61.1 (LEAF-02 SVI)</td><td>—</td><td>—</td></tr>
+  <tr><td>70</td><td>VOICE</td><td>10.10.70.0/24</td><td>10.10.70.1</td><td>.2 / .3</td><td>DIST-02</td></tr>
+  <tr><td>99</td><td>MANAGEMENT</td><td>10.10.99.0/24</td><td>10.10.99.1</td><td>.2 / .3</td><td>DIST-01</td></tr>
+  <tr><td>998</td><td>PARKING</td><td>none</td><td>—</td><td>—</td><td>Not on trunks</td></tr>
+  <tr><td>999</td><td>NATIVE</td><td>none</td><td>—</td><td>—</td><td>DIST-01 (root)</td></tr>
+ </tbody></table></div>
+ <div class="grid2">
+  <div>
+   <h3>Management addresses (VLAN 99)</h3>
+   <div class="scroll"><table><thead><tr><th>Device</th><th>IP</th></tr></thead><tbody>
+    <tr><td>HSRP virtual gateway</td><td>10.10.99.1</td></tr><tr><td>DIST-01</td><td>10.10.99.2</td></tr><tr><td>DIST-02</td><td>10.10.99.3</td></tr><tr><td>ACCESS-01</td><td>10.10.99.11</td></tr><tr><td>ACCESS-02</td><td>10.10.99.12</td></tr><tr><td>ACCESS-03</td><td>10.10.99.13</td></tr>
+   </tbody></table></div>
+   <h3>OSPF router IDs</h3>
+   <div class="scroll"><table><thead><tr><th>Switch</th><th>Router ID</th></tr></thead><tbody>
+    <tr><td>SPINE-01 / SPINE-02</td><td>10.255.255.1 / .2</td></tr><tr><td>LEAF-01 / LEAF-02</td><td>10.255.255.11 / .12 (also LEAF-02 loopback0 /32)</td></tr><tr><td>DIST-01 / DIST-02</td><td>10.255.255.21 / .22</td></tr>
+   </tbody></table></div>
+  </div>
+  <div>
+   <h3>Routed links</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Link</th><th>Subnet</th><th>Ends</th></tr></thead><tbody>
+    <tr><td>LEAF-01 Gi0/1 ↔ SPINE-01 Gi0/1</td><td>10.255.0.0/30</td><td>.1 ↔ .2</td></tr>
+    <tr><td>LEAF-02 Gi0/1 ↔ SPINE-01 Gi0/2</td><td>10.255.0.4/30</td><td>.5 ↔ .6</td></tr>
+    <tr><td>LEAF-01 Gi0/2 ↔ SPINE-02 Gi0/1</td><td>10.255.0.8/30</td><td>.9 ↔ .10</td></tr>
+    <tr><td>LEAF-02 Gi0/2 ↔ SPINE-02 Gi0/2</td><td>10.255.0.12/30</td><td>.13 ↔ .14</td></tr>
+    <tr><td>DIST-01 Fa0/24 ↔ LEAF-01 Fa0/24</td><td>10.255.0.16/30</td><td>.17 ↔ .18</td></tr>
+    <tr><td>DIST-02 Fa0/24 ↔ LEAF-02 Fa0/24</td><td>10.255.0.20/30</td><td>.21 ↔ .22</td></tr>
+   </tbody></table></div>
+   <h3>Why these numbers</h3>
+   <ul>
+    <li><b>Mask 255.255.255.0 (/24)</b> gives 254 hosts per department, more than the 55-person maximum.</li>
+    <li><b>Mask 255.255.255.252 (/30)</b> gives exactly two hosts, ideal for a cable between two switches.</li>
+    <li><b>Wildcard 0.0.0.255 / 0.0.0.3</b> are the inverse masks OSPF and ACLs use to match a /24 or /30.</li>
+    <li><b>STP priority 4106</b> = configured 4096 + VLAN ID 10 (the extended system ID).</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+ <header class="sec-head"><span class="sec-num">06</span><p class="sec-kicker">VERTEX CAMPUS / BUILD</p><h2>Built in eleven stages, each tested before the next</h2></header>
+
+ <div class="phase"><div>
+  <span class="tag">Phases 1–2 · Topology and switch management</span>
+  <h3>Cabling, hostnames, basic security and MAC learning</h3>
+  <ol class="steps">
+   <li>Placed the nine switches in four rows (spine, leaf, distribution, access) and saved the file as Enterprise_Campus_Leaf_Spine.pkt.</li>
+   <li>Cabled the fabric first, then distribution, then access, using copper cross-over cables. Packet Tracer's automatic cable type had chosen FastEthernet for the inter-distribution links, so those were recabled by hand onto Gi0/1–2. Port labels were turned on under Options → Preferences.</li>
+   <li>Set the IOS hostname on all nine switches (<code>hostname DIST-01</code>) and checked neighbors with <code>show cdp neighbors</code>. The leftover entries named "Switch" were stale CDP entries that expired on their own.</li>
+   <li>Secured every switch: <code>enable secret</code>, <code>service password-encryption</code>, the banner "Unauthorized access is prohibited.", a console password with <code>login</code>, <code>logging synchronous</code> and <code>exec-timeout 10 0</code>.</li>
+   <li>MAC learning test: HR-PC01 (10.10.10.11) pinged HR-PC02 (10.10.10.12). <code>show mac address-table dynamic</code> then listed 0010.11AC.90CB on Fa0/1, 0002.1724.D951 on Fa0/2 and DIST-01's 0001.97CD.0C01 on Fa0/23, all in VLAN 1. This shows the switch learning, flooding and forwarding.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/all/011.jpg" width="787" height="872" alt="DIST-01 show cdp neighbors after hostnames" loading="lazy"><figcaption>DIST-01 CDP neighbors after the hostnames were set.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 3 · VLANs, VTP and trunks</span>
+  <h3>Segmenting departments across floors</h3>
+  <ol class="steps">
+   <li>Created VLANs 10 HR, 20 IT, 30 FINANCE, 40 OPERATIONS, 50 GUEST, 99 MANAGEMENT and 999 NATIVE on DIST-01. They all showed <i>active</i> in <code>show vlan brief</code>. VLAN 70 VOICE was added later, and 998 PARKING in phase 8.</li>
+   <li>VTP domain VERTEX, version 2. DIST-01 is the server. DIST-02, ACCESS-02 and ACCESS-03 are clients. ACCESS-01 is transparent, so it keeps its own VLAN list and passes adverts on. The spines and leaves stay out of VTP because the fabric is Layer 3.</li>
+   <li>Trunked DIST-01 Fa0/2 to ACCESS-02 Fa0/23. Until both ends were trunks, ACCESS-02 logged <code>%SPANTREE-2-RECV_PVID_ERR</code> and blocked the port as "inconsistent port type".</li>
+   <li>Triggered a VTP update by adding VLAN 70 on the server. ACCESS-02 went from 5 to 13 VLANs at configuration revision 2.</li>
+   <li>Trunked every distribution-to-access link (DIST Fa0/1–3 ↔ ACCESS Fa0/23–24).</li>
+   <li>Hardened every trunk with native VLAN 999, the allowed list 10,20,30,40,50,70,99,999 and <code>switchport nonegotiate</code> to turn DTP off. Applying native 999 on one end first briefly raised <code>%CDP-4-NATIVE_VLAN_MISMATCH</code>, which cleared once both ends matched.</li>
+   <li>Set each PC port to <code>switchport mode access</code> in its VLAN and named it (HR-USERS, IT-PC01 and so on). HR-PC01 reached HR-PC03 on another floor, and HR-PC02, with 0% loss.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/vtp.jpg" width="785" height="881" alt="DIST-01 VTP server status" loading="lazy"><figcaption>VTP server status on DIST-01.</figcaption></figure><figure><img src="/projects/vertex-campus/img/trunk.jpg" width="767" height="868" alt="ACCESS-01 trunk with native VLAN 999" loading="lazy"><figcaption>ACCESS-01 trunks: native 999, restricted VLAN list, DTP off.</figcaption></figure><figure><img src="/projects/vertex-campus/img/all/028.jpg" width="772" height="882" alt="HR-PC01 pings across switches" loading="lazy"><figcaption>HR-PC01 reaches HR-PC02 and HR-PC03 on another floor.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 4 · Spanning tree (STP)</span>
+  <h3>Root bridges split by VLAN, then Rapid PVST+</h3>
+  <ol class="steps">
+   <li>DIST-01 is primary root (priority 4096) for VLANs 10, 20, 99 and 999 and secondary (8192) for 30, 40, 50 and 70. DIST-02 is the mirror image. Access switches keep the default 32768.</li>
+   <li>Checked on ACCESS-01: for VLAN 10, Fa0/23 (to DIST-01) is Root FWD and Fa0/24 is Altn BLK. For VLAN 30 the roles are reversed. Both uplinks carry traffic, which is per-VLAN load balancing.</li>
+   <li>Moved every campus switch to <code>spanning-tree mode rapid-pvst</code>. The protocol line changed from "ieee" to "rstp".</li>
+   <li>Uplink failure: with HR-PC01 running <code>ping -t 10.10.10.13</code>, shutting ACCESS-01 Fa0/23 made Fa0/24 the new root port and the ping kept going.</li>
+   <li>Root failure: shutting all of DIST-01's links (Fa0/1–3, Gi0/1–2) made DIST-02 "This bridge is the root" for VLAN 10 at priority 8202. Bringing DIST-01 back restored it as root.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/stp-root.jpg" width="1337" height="892" alt="show spanning-tree vlan 10 and 30 on both distribution switches" loading="lazy"><figcaption>VLAN 10 rooted on DIST-01, VLAN 30 on DIST-02.</figcaption></figure><figure><img src="/projects/vertex-campus/img/rstp-failover.jpg" width="1400" height="805" alt="Continuous ping during uplink shutdown with RSTP" loading="lazy"><figcaption>Continuous ping survives the uplink shutdown.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 5 · EtherChannel</span>
+  <h3>Two Gigabit links bundled into Port-channel 1</h3>
+  <ol class="steps">
+   <li>DIST-01 Gi0/1–2 <code>channel-group 1 mode active</code>, DIST-02 <code>mode passive</code>, so LACP negotiates.</li>
+   <li>Fault: <code>%EC-5-CANNOT_BUNDLE2: Gig0/1 is not compatible with Po1 and will be suspended (vlan mask is different)</code>. The physical ports and Po1 had different allowed-VLAN lists.</li>
+   <li>Fix: removed the channel, configured the same trunk settings on the members and on Po1, then rejoined. Result: <code>Po1(SU)</code> with <code>Gi0/1(P) Gi0/2(P)</code> on both switches. STP now shows one Po1 port with cost 4 instead of two Gigabit ports.</li>
+   <li>Member failure: shutting DIST-01 Gi0/1 during <code>ping -t</code> lost 2 of 137 pings (2%) while Po1 stayed up on Gi0/2.</li>
+   <li>The same fault came back on 14 December (Gi0/1 down, Po1 flapping, HR-PC02 losing pings) and was fixed the same way. Both members ended up <code>(P)</code> again.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/ec-up.jpg" width="1400" height="789" alt="show etherchannel summary with Po1 SU" loading="lazy"><figcaption>After: Po1(SU), Gi0/1(P) Gi0/2(P).</figcaption></figure><figure><img src="/projects/vertex-campus/img/all/044.jpg" width="1200" height="803" alt="Member failure with continuous ping" loading="lazy"><figcaption>One member shut: 135 of 137 pings answered.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phases 6–7 · Inter-VLAN routing and HSRP</span>
+  <h3>Two gateways sharing the load</h3>
+  <ol class="steps">
+   <li>Turned on <code>ip routing</code> and created SVIs (<code>interface vlan 10</code> and so on) on both distribution switches. DIST-01's routing table showed 10.10.10.0 to 10.10.50.0 as connected. A ping from HR to IT showed TTL 127, one routed hop.</li>
+   <li>HSRP version 1 on each SVI: <code>standby &lt;vlan&gt; ip 10.10.x.1</code>, priority 110 on the preferred switch and 100 on the other, with <code>preempt</code>. The PCs' gateways moved from .2 to .1. The virtual MAC for group 10 is 0000.0c07.ac0a.</li>
+   <li>SVI-only failure: shutting only DIST-01's VLAN 10 and 20 SVIs made DIST-02 Active, but HR-PC01 still could not reach 10.10.10.1. Clearing ARP and MAC tables did not help. This is recorded as an open case.</li>
+   <li>Full isolation: cutting DIST-01 off from the campus made DIST-02 both STP root and HSRP Active, and <code>ping -t</code> recovered after a short gap.</li>
+   <li>Load balancing: DIST-02 (priority 110) became Active for VLANs 30, 40, 50 and later 70, matching the STP roots so traffic does not cross Po1 for no reason. HSRP group 99 makes management redundant too.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/all/107.jpg" width="1200" height="731" alt="HSRP roles including VLAN 70 and 99" loading="lazy"><figcaption>Final HSRP roles, including VLANs 70 and 99.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 8 · Access security</span>
+  <h3>Stopping rogue PCs, rogue switches and loops</h3>
+  <ol class="steps">
+   <li><b>PortFast and BPDU Guard</b> on Fa0/1–4 only, never on the uplinks. <code>show spanning-tree interface fa0/1 detail</code> confirmed "The port is in the portfast mode".</li>
+   <li><b>BPDU Guard test:</b> ROGUE-SWITCH plugged into ACCESS-01 Fa0/5 (description BPDU-GUARD-TEST) triggered <code>%SPANTREE-2-BLOCK_BPDUGUARD</code>, and Fa0/5 went err-disabled. HR users were unaffected. After unplugging the rogue switch, <code>shutdown</code> then <code>no shutdown</code> recovered the port.</li>
+   <li><b>Sticky MAC:</b> AUTHORIZED-PC on Fa0/5 (PORT-SECURITY-TEST, VLAN 10, max 1, sticky) was learned as 00E0.B0A1.A1A7, status Secure-up.</li>
+   <li><b>Shutdown mode:</b> UNAUTHORIZED-PC (10.10.10.15, MAC 0002.162D.2DD7) failed to ping. The port went Secure-shutdown and err-disabled, with violation count 1.</li>
+   <li><b>Restrict mode:</b> the ping failed, the count rose to 2 and the link stayed up. <b>Protect mode:</b> the ping failed, the link stayed up and the count stayed at 2. Packet Tracer still printed messages, which real protect mode does not.</li>
+   <li><b>Rollout:</b> every PC port got port security with max 1 and sticky MACs: 12 ports, 12 sticky MACs, 0 violations.</li>
+   <li><b>Unused ports:</b> VLAN 998 PARKING was created on DIST-01 and on ACCESS-01 (transparent). Fa0/5–22 and Gi0/1–2 on the access switches were moved into it, described and shut down. The distribution switches' unused ports were shut too, except Fa0/24 to the fabric.</li>
+   <li><b>Root Guard:</b> ROGUE-SWITCH set to <code>spanning-tree vlan 10 priority 0</code> caused <code>%SPANTREE-2-ROOTGUARDBLOCK</code>, and Fa0/5 went root-inconsistent. Raising the rogue's priority to 61440 brought the inconsistent-port count from 1 to 0 with no manual step.</li>
+   <li><b>Loop Guard:</b> <code>spanning-tree guard loop</code> returned "Invalid input" and the global form was not available, so this is covered as theory.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/portsec-violation.jpg" width="1400" height="727" alt="Unauthorized PC fails ping; port is secure-shutdown" loading="lazy"><figcaption>Shutdown mode blocks UNAUTHORIZED-PC.</figcaption></figure><figure><img src="/projects/vertex-campus/img/sticky.jpg" width="1400" height="763" alt="show port-security on all access switches" loading="lazy"><figcaption>Sticky MAC port security on all three access switches.</figcaption></figure><figure><img src="/projects/vertex-campus/img/root-guard.jpg" width="645" height="868" alt="Root Guard root inconsistent" loading="lazy"><figcaption>Root Guard: Fa0/5 marked root inconsistent.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 8 · Guest isolation (ACL)</span>
+  <h3>An extended ACL on the guest gateway</h3>
+  <p>The named extended ACL GUEST-ISOLATION is applied inbound on the VLAN 50 SVI of <i>both</i> distribution switches, so it still works after an HSRP failover. Rules are read top to bottom:</p>
+  <ol class="steps">
+   <li><code>permit udp any eq 68 any eq 67</code>: lets guests request DHCP.</li>
+   <li><code>permit icmp 10.10.50.0 0.0.0.255 host 10.10.50.1 echo</code>: lets guests ping their gateway.</li>
+   <li><code>deny ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255</code>: blocks every internal 10.10.x.x subnet.</li>
+   <li><code>permit ip 10.10.50.0 0.0.0.255 any</code>: allows everything else, such as a future internet link.</li>
+  </ol>
+  <p>Results: gateway 0% loss, GUEST-PC02 0% loss, HR and IT 100% loss with "Destination host unreachable" from 10.10.50.3. Counters showed 8 matches on the deny and 58 on the final permit. With DIST-02 down, DIST-01 became Active for VLAN 50 and the block still held. Guest-to-guest traffic is switched inside VLAN 50 and never reaches the SVI, so a routed ACL cannot filter it.</p>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/guest-acl.jpg" width="616" height="857" alt="show access-lists GUEST-ISOLATION" loading="lazy"><figcaption>ACL counters on DIST-02.</figcaption></figure><figure><img src="/projects/vertex-campus/img/guest-test.jpg" width="622" height="870" alt="GUEST-PC01 reaches gateway and guest only" loading="lazy"><figcaption>GUEST-PC01: gateway and peer OK, HR and IT blocked.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 9 · Management and extra switching</span>
+  <h3>VLAN 99, SSH, LLDP, duplex, voice, PAgP and static channels</h3>
+  <ol class="steps">
+   <li><b>Management VLAN 99:</b> SVIs on all five campus switches with HSRP 99 on the distribution pair. The Layer 2 access switches use <code>ip default-gateway 10.10.99.1</code> because they don't route. ACCESS-02 and ACCESS-03 were unreachable at first because of wrong SVI addresses; fixed to .12 and .13.</li>
+   <li><b>SSH:</b> <code>ip domain-name vertex.lab</code>, a local user (netadmin, privilege 15), RSA keys (1024-bit in Packet Tracer), <code>ip ssh version 2</code>, and VTY lines with <code>login local</code>, <code>transport input ssh</code> and <code>access-class 20 in</code>, where ACL 20 permits only 10.10.20.0/24. IT-PC01 reached the ACCESS-01 login prompt; HR's attempt timed out. One HR attempt had a typo (10.10.90.11), and ACCESS-01 still showed SSHv1, which is a pending check.</li>
+   <li><b>LLDP:</b> <code>lldp run</code>; <code>show lldp neighbors</code> on DIST-01 listed ACCESS-01/02/03 and DIST-02 twice (once per Po1 member). It also showed their IOS versions and capabilities (B = bridge, R = router).</li>
+   <li><b>Speed and duplex:</b> on ACCESS-01 Fa0/5 ↔ ROGUE-SWITCH Fa0/1 (SPEED-DUPLEX-TEST, VLAN 998), 100 vs 10 Mbps took the link down. 100/full vs 100/half kept it up, the silent case that causes collisions and errors on real hardware. Both ends were set back to <code>speed auto</code> and <code>duplex auto</code>.</li>
+   <li><b>Voice VLAN 70:</b> two 7960 phones (HR-PHONE01 on ACCESS-01 Fa0/1, IP Phone1 on ACCESS-02 Fa0/3) with the PC plugged into each phone. <code>switchport voice vlan 70</code>, port-security maximum raised to 3, and a HSRP 70 gateway (DIST-02 Active). The phones were found through CDP. The 2960-24TT has no PoE, so the phones use a power adapter.</li>
+   <li><b>PAgP:</b> ACCESS-01 Fa0/5–6 <code>desirable</code> ↔ ROGUE-SWITCH Fa0/1–2 <code>auto</code> formed Po2 with one member suspended because Root Guard was still on. After removing it and rebuilding, Po2(SU) had both members (P), and STP saw Po2 as one port.</li>
+   <li><b>Static EtherChannel:</b> <code>channel-group 2 mode on</code> on both sides. It showed Po2(SD) until the ports were re-enabled, then Po2(SU) with "-" under Protocol, meaning no negotiation. The test bundle was then removed and the ports returned to VLAN 998.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/ssh.jpg" width="1131" height="867" alt="SSH from IT-PC01" loading="lazy"><figcaption>SSH: IT allowed, HR refused.</figcaption></figure><figure><img src="/projects/vertex-campus/img/all/082.jpg" width="1200" height="796" alt="PAgP Po2 SU" loading="lazy"><figcaption>PAgP Po2(SU) after the rebuild.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 10 · Leaf-spine fabric</span>
+  <h3>Routed links, OSPF and two equal paths</h3>
+  <ol class="steps">
+   <li>Made each fabric port routed (<code>no switchport</code>) with a /30 address, one cable at a time, and checked each with a direct ping. Results were <code>.!!!!</code> (80%) because the first probe waits for ARP.</li>
+   <li>Ran OSPF process 1, area 0 on all four fabric switches with the router IDs and wildcard 0.0.0.3. Each leaf formed two FULL adjacencies, one per spine. FULL/DR and FULL/BDR both mean a complete adjacency.</li>
+   <li>Added server VLAN 60 on LEAF-01 (SVI 10.10.60.1, Fa0/1–2) and VLAN 61 on LEAF-02 (SVI 10.10.61.1, Fa0/1), advertised in OSPF as passive interfaces. Servers were set statically, for example INFRA-SRV01 10.10.60.10/24 with gateway 10.10.60.1.</li>
+   <li>LEAF-02 advertised loopback0 10.255.255.12/32 to test ECMP. One link at first showed INIT/DROTHER and FULL/- on opposite ends, an OSPF network-type mismatch. Setting <code>ip ospf network point-to-point</code> on both ends fixed it.</li>
+   <li>LEAF-01 then held two equal-cost routes [110/3] to 10.10.61.0/24, via 10.255.0.2 (SPINE-01) and 10.255.0.10 (SPINE-02).</li>
+   <li><b>Spine outage:</b> SPINE-01 Gi0/1–2 shut down. APP-SRV01 still reached DB-SRV01 4/4 (TTL 125: LEAF-01, SPINE-02, LEAF-02). After <code>no shutdown</code>, both leaves returned to FULL and both next hops came back automatically.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/ospf-neighbors.jpg" width="1325" height="888" alt="OSPF neighbors FULL" loading="lazy"><figcaption>Both leaves FULL with both spines.</figcaption></figure><figure><img src="/projects/vertex-campus/img/spine-outage.jpg" width="1400" height="724" alt="SPINE-01 down; server path survives" loading="lazy"><figcaption>SPINE-01 down: the server path survives.</figcaption></figure><figure><img src="/projects/vertex-campus/img/ecmp.jpg" width="1176" height="897" alt="ECMP two next hops" loading="lazy"><figcaption>ECMP restored: two next hops.</figcaption></figure></div></div>
+
+ <div class="phase"><div>
+  <span class="tag">Phase 11 · Campus meets data center</span>
+  <h3>OSPF to the campus, then DHCP, DNS and the web app</h3>
+  <ol class="steps">
+   <li>DIST-01 Fa0/24 (10.255.0.17) ↔ LEAF-01 (.18) and DIST-02 (.21) ↔ LEAF-02 (.22) became routed point-to-point OSPF links. DIST-01 uses router ID .21 and DIST-02 uses .22.</li>
+   <li>The distribution switches advertise every campus /24 and use <code>passive-interface default</code> with <code>no passive-interface fa0/24</code>, so hellos only go to the fabric. DIST-01 ended with 15 subnets in its table; LEAF-01 learned the campus subnets via 10.255.0.17.</li>
+   <li>Fault: DIST-01 could not ping 10.10.60.10. Both Fa0/24 ports showed <i>unassigned</i> because their IPs had been lost. Re-adding .17/.18 brought OSPF back to FULL and the ping to 5/5.</li>
+   <li>Services: INFRA-SRV01 DHCP pools (HR, IT, Finance, Operations, Guest, Voice, each from .100 for 50 users, DNS 10.10.60.10) and a DNS A record app.vertex.lab → 10.10.60.20. APP-SRV01 has HTTP turned on. The distribution SVIs relay DHCP with <code>ip helper-address 10.10.60.10</code>.</li>
+   <li>HR-PC02's request failed, and the PC fell back to 169.254.217.81 (APIPA). In Simulation mode with the DHCP filter, the Discover reached INFRA-SRV01 from 10.10.10.2 to 10.10.60.10 over UDP 68→67, with relay agent (giaddr) 10.10.10.2 and client MAC 0002.1724.D951, but no Offer came back.</li>
+   <li>Fallback: local IOS pool HR-LOCAL on DIST-01 (network 10.10.10.0/24, default-router .1, DNS 10.10.60.10, excluded .1–.99 and .150–.254). The VLAN 10 helper was removed. HR-PC02 got 10.10.10.100, and <code>show ip dhcp binding</code> confirmed the lease.</li>
+   <li>DIST-02 had a FULL neighbor but no OSPF routes until LEAF-02 Fa0/24 was made a routed port and both ends were set to point-to-point. Finance then reached DB-SRV01.</li>
+   <li>HR-PC02 opened http://app.vertex.lab, which proves DHCP, DNS, routing and HTTP together.</li>
+  </ol>
+ </div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/dhcp-pdu.jpg" width="576" height="591" alt="DHCP Discover PDU" loading="lazy"><figcaption>Relayed Discover at INFRA-SRV01.</figcaption></figure><figure><img src="/projects/vertex-campus/img/dhcp-local.jpg" width="611" height="870" alt="Local DHCP on DIST-01" loading="lazy"><figcaption>HR-LOCAL pool and binding on DIST-01.</figcaption></figure><figure><img src="/projects/vertex-campus/img/dist-routes.jpg" width="612" height="881" alt="DIST-01 routing table" loading="lazy"><figcaption>DIST-01 routing table: 15 subnets.</figcaption></figure><figure><img src="/projects/vertex-campus/img/web.jpg" width="622" height="921" alt="app.vertex.lab page" loading="lazy"><figcaption>HR-PC02 opens app.vertex.lab.</figcaption></figure></div></div>
+</div></section>
+
+<section class="band alt" id="flows"><div class="in">
+ <header class="sec-head"><span class="sec-num">07</span><p class="sec-kicker">VERTEX CAMPUS / PACKET FLOWS</p><h2>How one click travels: hop by hop, layer by layer</h2></header>
+ <p>When HR-PC02 opens http://app.vertex.lab, four protocols run in order. The path below is what the routing tables and simulation captures show.</p>
+ <div class="grid2">
+  <div>
+   <h3>1 · Get an address (DHCP)</h3>
+   <ol class="hops">
+    <li><b>Discover</b><span>HR-PC02 broadcasts from 0.0.0.0 to 255.255.255.255, UDP 68→67, on ACCESS-01 Fa0/2 (VLAN 10).</span></li>
+    <li><b>Trunk</b><span>ACCESS-01 tags the frame VLAN 10 and sends it up Fa0/23 to DIST-01.</span></li>
+    <li><b>Offer</b><span>DIST-01's local pool HR-LOCAL offers 10.10.10.100. With relay instead, the SVI would forward it as unicast to 10.10.60.10 with giaddr 10.10.10.2.</span></li>
+    <li><b>Request, Ack</b><span>The PC accepts. The lease is 10.10.10.100/24, gateway 10.10.10.1, DNS 10.10.60.10.</span></li>
+   </ol>
+   <h3>2 · Find the gateway (ARP)</h3>
+   <ol class="hops">
+    <li><b>ARP</b><span>"Who has 10.10.10.1?" DIST-01, the HSRP Active, answers with the virtual MAC 0000.0c07.ac0a, so the PC never needs to know which switch is serving.</span></li>
+   </ol>
+   <h3>3 · Resolve the name (DNS)</h3>
+   <ol class="hops">
+    <li><b>Query</b><span>UDP 53 to 10.10.60.10 asks for app.vertex.lab; the A record returns 10.10.60.20.</span></li>
+   </ol>
+   <h3>4 · Load the page (TCP + HTTP)</h3>
+   <ol class="hops">
+    <li><b>Handshake</b><span>SYN, SYN-ACK, ACK to 10.10.60.20 on TCP 80, then HTTP GET and the 200 response with the page.</span></li>
+   </ol>
+  </div>
+  <div>
+   <h3>The path every packet takes</h3>
+   <ol class="hops">
+    <li><b>HR-PC02</b><span>Source 10.10.10.100, destination 10.10.60.20. Frame to the virtual MAC.</span></li>
+    <li><b>ACCESS-01</b><span>Layer 2. Fa0/2 (VLAN 10) → Fa0/23 trunk, tag 10 (Fa0/24 is STP-blocked for VLAN 10).</span></li>
+    <li><b>DIST-01</b><span>Layer 3. VLAN 10 SVI receives it. Route 10.10.60.0/24 via 10.255.0.18 out Fa0/24 (OSPF). TTL 128 → 127.</span></li>
+    <li><b>LEAF-01</b><span>Layer 3. Fa0/24 in; 10.10.60.0/24 is connected on VLAN 60. TTL → 126. ARP for the server's MAC.</span></li>
+    <li><b>APP-SRV01</b><span>Connected to LEAF-01 Fa0/2. Replies to 10.10.10.100.</span></li>
+    <li><b>Return</b><span>LEAF-01 has 10.10.10.0/24 via 10.255.0.17 (OSPF) → DIST-01 → VLAN 10 → ACCESS-01 → HR-PC02.</span></li>
+   </ol>
+   <h3>Other flows</h3>
+   <ul>
+    <li><b>Finance → database:</b> FIN-PC01 → ACCESS-02 Fa0/24 trunk → DIST-02 (Active for VLAN 30) → 10.255.0.22 → LEAF-02 VLAN 61 → DB-SRV01. The reply TTL of 126 means two routers.</li>
+    <li><b>Server → server:</b> APP-SRV01 → LEAF-01 → SPINE-01 <i>or</i> SPINE-02 (ECMP) → LEAF-02 → DB-SRV01. TTL 125 means three routers.</li>
+    <li><b>Guest → server:</b> GUEST-PC01 → DIST-02 VLAN 50 SVI. The ACL deny matches before routing and 10.10.50.3 replies "Destination host unreachable".</li>
+   </ul>
+  </div>
+ </div>
+ <h3>The OSI model in this network</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Layer</th><th>Name</th><th>What it does here</th><th>Seen in the lab as</th></tr></thead><tbody>
+  <tr><td>7</td><td>Application</td><td>DHCP, DNS, HTTP, SSH</td><td>app.vertex.lab page, DHCP pools, SSH login</td></tr>
+  <tr><td>6–5</td><td>Presentation, Session</td><td>Encryption and sessions</td><td>SSH encryption (RSA keys)</td></tr>
+  <tr><td>4</td><td>Transport</td><td>Ports and reliability</td><td>UDP 67/68 (DHCP), UDP 53 (DNS), TCP 80 (HTTP), TCP 22 (SSH)</td></tr>
+  <tr><td>3</td><td>Network</td><td>IP addressing and routing</td><td>SVIs, HSRP, OSPF, ACLs, TTL dropping each hop</td></tr>
+  <tr><td>2</td><td>Data link</td><td>MAC addresses, frames, VLANs</td><td>MAC table, 802.1Q tags, STP, EtherChannel, port security</td></tr>
+  <tr><td>1</td><td>Physical</td><td>Cables, ports, speed, duplex</td><td>Cross-over cables, Fa/Gi ports, speed mismatch test</td></tr>
+ </tbody></table></div>
+ 
+</div></section>
+
+<section class="band" id="results"><div class="in">
+ <header class="sec-head"><span class="sec-num">08</span><p class="sec-kicker">VERTEX CAMPUS / RESULTS</p><h2>Every failure test recovered without manual repair</h2></header>
+ <div class="scroll"><table class="stack"><thead><tr><th>Test</th><th>What was done</th><th>Evidence</th><th>Result</th></tr></thead><tbody>
+  <tr><td>Same VLAN across floors</td><td>HR-PC01 (ACCESS-01) → HR-PC03 (ACCESS-03)</td><td>4/4, 0% loss</td><td class="ok">Pass</td></tr>
+  <tr><td>Routing between VLANs</td><td>HR-PC01 → 10.10.20/30/40/50.11</td><td>TTL 127</td><td class="ok">Pass</td></tr>
+  <tr><td>Access uplink failure</td><td>Shut ACCESS-01 Fa0/23 under ping -t</td><td>Fa0/24 Root FWD</td><td class="ok">Pass</td></tr>
+  <tr><td>Root bridge failure</td><td>Shut all DIST-01 links</td><td>DIST-02 root, 8202</td><td class="ok">Pass</td></tr>
+  <tr><td>EtherChannel member loss</td><td>Shut Gi0/1 under ping -t</td><td>135/137 replies</td><td class="ok">Pass</td></tr>
+  <tr><td>Distribution switch isolation</td><td>DIST-01 cut from the campus</td><td>DIST-02 root + Active</td><td class="ok">Pass</td></tr>
+  <tr><td>Spine outage</td><td>Shut SPINE-01 Gi0/1–2</td><td>4/4 via SPINE-02; ECMP back</td><td class="ok">Pass</td></tr>
+  <tr><td>Rogue switch, BPDU Guard</td><td>Switch on an edge port</td><td>err-disabled</td><td class="ok">Pass</td></tr>
+  <tr><td>Rogue switch, Root Guard</td><td>Priority 0 on VLAN 10</td><td>root-inconsistent, auto recovery</td><td class="ok">Pass</td></tr>
+  <tr><td>Unauthorized PC</td><td>Shutdown, restrict, protect</td><td>Blocked in all three</td><td class="ok">Pass</td></tr>
+  <tr><td>Guest isolation</td><td>GUEST-PC01 → gateway, peer, HR, IT, app</td><td>8 deny matches</td><td class="ok">Pass</td></tr>
+  <tr><td>Guest isolation during failover</td><td>DIST-02 down</td><td>Still blocked</td><td class="ok">Pass</td></tr>
+  <tr><td>Management reachability</td><td>IT-PC01 → 10.10.99.1–.13</td><td>All 6 reply</td><td class="ok">Pass</td></tr>
+  <tr><td>SSH restriction</td><td>IT-PC01 vs HR-PC01 to 10.10.99.11</td><td>IT prompt, HR timeout</td><td class="ok">Pass (v2 pending)</td></tr>
+  <tr><td>HR app access</td><td>DHCP → DNS → HTTP</td><td>Page loads</td><td class="ok">Pass (local DHCP)</td></tr>
+  <tr><td>Finance to database</td><td>FIN-PC01 → 10.10.61.10</td><td>3/4, TTL 126</td><td class="ok">Pass</td></tr>
+  <tr><td>Central DHCP relay</td><td>HR-PC02 → INFRA-SRV01</td><td>Discover arrives, no Offer</td><td class="part">Partial</td></tr>
+  <tr><td>HSRP SVI-only failure</td><td>Shut only DIST-01's SVIs</td><td>Roles moved, ping failed</td><td class="no">Open</td></tr>
+ </tbody></table></div>
+ <figure><img src="/projects/vertex-campus/img/final-tests.jpg" width="1296" height="896" alt="Final tests" loading="lazy"><figcaption>Final run: Finance reaches the database; Guest reaches only its gateway.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="troubleshooting"><div class="in">
+ <header class="sec-head"><span class="sec-num">09</span><p class="sec-kicker">VERTEX CAMPUS / TROUBLESHOOTING</p><h2>Eleven real faults, each traced to one root cause</h2></header>
+ <p>These came up during the build. Each was traced layer by layer to a single cause before anything was changed.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Symptom</th><th>How it was found</th><th>Root cause</th><th>Fix</th></tr></thead><tbody>
+  <tr><td>Uplinks came up on FastEthernet</td><td>show interfaces status, CDP</td><td>Automatic cable type picked the wrong ports</td><td>Recabled by hand to the port plan</td></tr>
+  <tr><td>RECV_PVID_ERR, port blocked as inconsistent</td><td>Console log on ACCESS-02</td><td>Trunk on one end, access on the other</td><td>Trunk both ends</td></tr>
+  <tr><td>NATIVE_VLAN_MISMATCH</td><td>CDP log messages</td><td>Native 999 set on one end only</td><td>Same native VLAN on both ends</td></tr>
+  <tr><td>EtherChannel members suspended</td><td>show etherchannel summary, EC-5 log</td><td>Allowed lists differed between ports and Po1</td><td>Rebuilt Po1 with matching settings</td></tr>
+  <tr><td>Virtual gateway unreachable after SVI-only test</td><td>Pings to .3, .1, ARP, MAC table</td><td>Virtual MAC still forwarded toward DIST-01</td><td>Open; the full-isolation test is the result to show</td></tr>
+  <tr><td>ACCESS-02/03 management IP unreachable</td><td>Ping from IT, then from DIST-01</td><td>Wrong VLAN 99 SVI addresses</td><td>Corrected to .12 and .13</td></tr>
+  <tr><td>SSH timed out</td><td>Command history</td><td>Typo 10.10.90.11</td><td>Use 10.10.99.11</td></tr>
+  <tr><td>PAgP member suspended</td><td>show etherchannel summary</td><td>Root Guard left on a test port</td><td>Removed it and rebuilt Po2</td></tr>
+  <tr><td>One OSPF path; INIT/DROTHER or FULL/- vs FULL/DR</td><td>show ip ospf neighbor, show ip ospf interface</td><td>Network type differed between ends</td><td>point-to-point on both ends</td></tr>
+  <tr><td>DIST-01 could not ping the DHCP server</td><td>show ip interface brief</td><td>Fa0/24 lost its IP</td><td>Re-added .17/.18</td></tr>
+  <tr><td>Finance: unreachable from 10.10.30.3</td><td>show ip route on DIST-02</td><td>No OSPF routes; LEAF-02 Fa0/24 not routed</td><td>no switchport + matching network type</td></tr>
+ </tbody></table></div>
+ <div class="shots"><figure><img src="/projects/vertex-campus/img/native-mismatch.jpg" width="1377" height="935" alt="Native VLAN mismatch messages" loading="lazy"><figcaption>Native VLAN mismatch during trunk hardening.</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="compare"><div class="in">
+ <header class="sec-head"><span class="sec-num">10</span><p class="sec-kicker">VERTEX CAMPUS / COMPARISONS</p><h2>Side-by-side comparisons used during the build</h2></header>
+ <div class="grid2">
+  <div><h3>Port-security violation modes</h3><div class="scroll"><table><thead><tr><th>Behaviour</th><th>Shutdown</th><th>Restrict</th><th>Protect</th></tr></thead><tbody>
+   <tr><td>Drops unauthorized frames</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Disables the port</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Counts violations</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Sends a log message</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Needs manual recovery</td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div></div>
+  <div><h3>BPDU Guard vs Root Guard</h3><div class="scroll"><table><thead><tr><th></th><th>BPDU Guard</th><th>Root Guard</th></tr></thead><tbody>
+   <tr><td>Triggers on</td><td>Any BPDU</td><td>A superior BPDU</td></tr><tr><td>Port state</td><td>err-disabled</td><td>root-inconsistent</td></tr><tr><td>Link</td><td>Disabled</td><td>Stays up</td></tr><tr><td>Recovery</td><td>Manual</td><td>Automatic</td></tr><tr><td>Placed on</td><td>PC ports</td><td>Ports facing downstream switches</td></tr></tbody></table></div></div>
+  <div><h3>EtherChannel methods</h3><div class="scroll"><table><thead><tr><th></th><th>LACP</th><th>PAgP</th><th>Static</th></tr></thead><tbody>
+   <tr><td>Modes</td><td>Active / Passive</td><td>Desirable / Auto</td><td>On</td></tr><tr><td>Standard</td><td>IEEE 802.1AX</td><td>Cisco only</td><td>None</td></tr><tr><td>Checks the partner</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Use</td><td>Recommended</td><td>Cisco-only sites</td><td>With care</td></tr><tr><td>Lab result</td><td>Po1(SU)</td><td>Po2(SU)</td><td>Po2(SU)</td></tr></tbody></table></div>
+  <p class="note">Channel forms: active+active, active+passive, desirable+desirable, desirable+auto, on+on. Never with passive+passive or auto+auto.</p></div>
+  <div><h3>VTP modes</h3><div class="scroll"><table><thead><tr><th></th><th>Server</th><th>Client</th><th>Transparent</th></tr></thead><tbody>
+   <tr><td>Create VLANs locally</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td>Sync from adverts</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Forward adverts (v2)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Lab switches</td><td>DIST-01</td><td>DIST-02, ACCESS-02, 03</td><td>ACCESS-01</td></tr></tbody></table></div></div>
+  <div><h3>Redundancy at each layer</h3><div class="scroll"><table><thead><tr><th>Protocol</th><th>Protects</th></tr></thead><tbody>
+   <tr><td>Rapid PVST+</td><td>Layer 2 paths (loop-free, fast failover)</td></tr><tr><td>LACP</td><td>Physical links between switches</td></tr><tr><td>HSRP</td><td>The Layer 3 default gateway</td></tr><tr><td>OSPF ECMP</td><td>Routed paths through the fabric</td></tr></tbody></table></div></div>
+  <div><h3>SSH vs Telnet, and two "down" states</h3><div class="scroll"><table><thead><tr><th></th><th>SSH</th><th>Telnet</th></tr></thead><tbody>
+   <tr><td>TCP port</td><td>22</td><td>23</td></tr><tr><td>Encrypted</td><td>Yes</td><td>No</td></tr><tr><td>Use</td><td>Recommended</td><td>Avoid</td></tr></tbody></table></div>
+   <p class="note"><b>Administratively down</b>: an admin typed <code>shutdown</code>. <b>err-disabled</b>: the switch shut the port itself after a violation.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="open"><div class="in">
+ <header class="sec-head"><span class="sec-num">11</span><p class="sec-kicker">VERTEX CAMPUS / OPEN ITEMS</p><h2>Three checks remain, and five items are stated as limits</h2></header>
+ <div class="grid2">
+  <div>
+   <h3>To finish</h3>
+   <ol class="steps">
+    <li>Run <code>show access-lists</code> on DIST-02 before and after a guest ping to 10.10.60.20 and capture the deny counter going up.</li>
+    <li>Confirm <code>show ip ssh</code> reports version 2 on every campus switch (ACCESS-01 showed v1). Then record one IT login that works and one HR login that is refused to 10.10.99.11.</li>
+    <li>Run <code>copy running-config startup-config</code> on every changed switch and save the .pkt file with Ctrl+S.</li>
+   </ol>
+  </div>
+  <div>
+   <h3>Stated limits</h3>
+   <ul>
+    <li><b>Central DHCP:</b> the relay was proven to reach INFRA-SRV01, but the server sent no Offer. The working HR lease comes from DIST-01's local pool. The other departments' pools were configured but not tested.</li>
+    <li><b>Voice:</b> the VLAN, phones and gateway are configured; no phone call was tested.</li>
+    <li><b>Loop Guard:</b> theory only; the simulator rejected the command.</li>
+    <li><b>HSRP SVI-only failover:</b> roles changed but traffic did not recover; still open.</li>
+    <li><b>Not built:</b> campus-to-fabric uplink failover on its own, DHCP snooping, Dynamic ARP Inspection, IP Source Guard, storm control, NTP, syslog and SPAN. Some of these need a fuller simulator.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="configs"><div class="in">
+ <header class="sec-head"><span class="sec-num">12</span><p class="sec-kicker">VERTEX CAMPUS / FULL CONFIGS</p><h2>Full configuration of every switch</h2></header>
+ <p>Rebuilt from the commands shown in the screenshots and the build notes. Passwords are replaced with <code>&lt;password&gt;</code>. Every switch also has the common block below. Open a switch to see its config.</p>
+ <div class="copyrow"><h4>Common to all nine switches</h4><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>hostname &lt;NAME&gt;
+enable secret &lt;password&gt;
+service password-encryption
+banner motd #Unauthorized access is prohibited.#
+line console 0
+ password &lt;password&gt;
+ login
+ logging synchronous
+ exec-timeout 10 0
+end
+copy running-config startup-config</pre>
+
+ <details><summary>DIST-01 (primary distribution, VTP server)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>vtp domain VERTEX
+vtp version 2
+vtp mode server
+vlan 10
+ name HR
+vlan 20
+ name IT
+vlan 30
+ name FINANCE
+vlan 40
+ name OPERATIONS
+vlan 50
+ name GUEST
+vlan 70
+ name VOICE
+vlan 99
+ name MANAGEMENT
+vlan 998
+ name PARKING
+vlan 999
+ name NATIVE
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,99,999 priority 4096
+spanning-tree vlan 30,40,50,70 priority 8192
+ip routing
+lldp run
+!
+interface range fa0/1 - 3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,70,99,999
+ switchport nonegotiate
+interface range gi0/1 - 2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,70,99,999
+ switchport nonegotiate
+ channel-group 1 mode active
+interface port-channel 1
+ description LACP-TO-DIST-02
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,70,99,999
+ switchport nonegotiate
+interface fa0/24
+ no switchport
+ ip address 10.255.0.17 255.255.255.252
+ ip ospf network point-to-point
+interface range fa0/4 - 23
+ shutdown
+!
+interface vlan 10
+ ip address 10.10.10.2 255.255.255.0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+interface vlan 20
+ ip address 10.10.20.2 255.255.255.0
+ standby 20 ip 10.10.20.1
+ standby 20 priority 110
+ standby 20 preempt
+ ip helper-address 10.10.60.10
+interface vlan 30
+ ip address 10.10.30.2 255.255.255.0
+ standby 30 ip 10.10.30.1
+ standby 30 priority 100
+ standby 30 preempt
+ ip helper-address 10.10.60.10
+interface vlan 40
+ ip address 10.10.40.2 255.255.255.0
+ standby 40 ip 10.10.40.1
+ standby 40 priority 100
+ standby 40 preempt
+ ip helper-address 10.10.60.10
+interface vlan 50
+ ip address 10.10.50.2 255.255.255.0
+ standby 50 ip 10.10.50.1
+ standby 50 priority 100
+ standby 50 preempt
+ ip helper-address 10.10.60.10
+ ip access-group GUEST-ISOLATION in
+interface vlan 70
+ description VOICE-GATEWAY
+ ip address 10.10.70.2 255.255.255.0
+ standby 70 ip 10.10.70.1
+ standby 70 priority 100
+ standby 70 preempt
+ ip helper-address 10.10.60.10
+interface vlan 99
+ description MANAGEMENT-GATEWAY
+ ip address 10.10.99.2 255.255.255.0
+ standby 99 ip 10.10.99.1
+ standby 99 priority 110
+ standby 99 preempt
+!
+ip access-list extended GUEST-ISOLATION
+ permit udp any eq 68 any eq 67
+ permit icmp 10.10.50.0 0.0.0.255 host 10.10.50.1 echo
+ deny ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255
+ permit ip 10.10.50.0 0.0.0.255 any
+!
+ip dhcp excluded-address 10.10.10.1 10.10.10.99
+ip dhcp excluded-address 10.10.10.150 10.10.10.254
+ip dhcp pool HR-LOCAL
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.60.10
+!
+router ospf 1
+ router-id 10.255.255.21
+ passive-interface default
+ no passive-interface fa0/24
+ network 10.255.0.16 0.0.0.3 area 0
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.30.0 0.0.0.255 area 0
+ network 10.10.40.0 0.0.0.255 area 0
+ network 10.10.50.0 0.0.0.255 area 0
+ network 10.10.70.0 0.0.0.255 area 0
+ network 10.10.99.0 0.0.0.255 area 0
+!
+ip domain-name vertex.lab
+username netadmin privilege 15 secret &lt;password&gt;
+crypto key generate rsa      ! 1024 bits
+ip ssh version 2
+access-list 20 permit 10.10.20.0 0.0.0.255
+access-list 20 deny any
+line vty 0 4
+ login local
+ transport input ssh
+ access-class 20 in</pre></details>
+
+ <details><summary>DIST-02 (secondary distribution, VTP client)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>vtp domain VERTEX
+vtp version 2
+vtp mode client
+spanning-tree mode rapid-pvst
+spanning-tree vlan 30,40,50,70 priority 4096
+spanning-tree vlan 10,20,99,999 priority 8192
+ip routing
+!
+! Trunks fa0/1 - 3, gi0/1 - 2 and port-channel 1: same as DIST-01
+interface range gi0/1 - 2
+ channel-group 1 mode passive
+interface port-channel 1
+ description LACP-TO-DIST-01
+interface fa0/24
+ no switchport
+ ip address 10.255.0.21 255.255.255.252
+ ip ospf network point-to-point
+!
+interface vlan 10
+ ip address 10.10.10.3 255.255.255.0
+ standby 10 ip 10.10.10.1
+ standby 10 priority 100
+ standby 10 preempt
+interface vlan 20
+ ip address 10.10.20.3 255.255.255.0
+ standby 20 ip 10.10.20.1
+ standby 20 priority 100
+ standby 20 preempt
+ ip helper-address 10.10.60.10
+interface vlan 30
+ ip address 10.10.30.3 255.255.255.0
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt
+ ip helper-address 10.10.60.10
+interface vlan 40
+ ip address 10.10.40.3 255.255.255.0
+ standby 40 ip 10.10.40.1
+ standby 40 priority 110
+ standby 40 preempt
+ ip helper-address 10.10.60.10
+interface vlan 50
+ ip address 10.10.50.3 255.255.255.0
+ standby 50 ip 10.10.50.1
+ standby 50 priority 110
+ standby 50 preempt
+ ip helper-address 10.10.60.10
+ ip access-group GUEST-ISOLATION in
+interface vlan 70
+ ip address 10.10.70.3 255.255.255.0
+ standby 70 ip 10.10.70.1
+ standby 70 priority 110
+ standby 70 preempt
+ ip helper-address 10.10.60.10
+interface vlan 99
+ ip address 10.10.99.3 255.255.255.0
+ standby 99 ip 10.10.99.1
+ standby 99 priority 100
+ standby 99 preempt
+!
+! GUEST-ISOLATION ACL, SSH and VTY: same as DIST-01
+router ospf 1
+ router-id 10.255.255.22
+ passive-interface default
+ no passive-interface fa0/24
+ network 10.255.0.20 0.0.0.3 area 0
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.30.0 0.0.0.255 area 0
+ network 10.10.40.0 0.0.0.255 area 0
+ network 10.10.50.0 0.0.0.255 area 0
+ network 10.10.70.0 0.0.0.255 area 0
+ network 10.10.99.0 0.0.0.255 area 0</pre></details>
+
+ <details><summary>ACCESS-01 (floor 1, VTP transparent)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>vtp domain VERTEX
+vtp version 2
+vtp mode transparent
+vlan 10
+ name HR
+vlan 20
+ name IT
+vlan 30
+ name FINANCE
+vlan 40
+ name OPERATIONS
+vlan 50
+ name GUEST
+vlan 70
+ name VOICE
+vlan 99
+ name MANAGEMENT
+vlan 998
+ name PARKING
+vlan 999
+ name NATIVE
+spanning-tree mode rapid-pvst
+!
+interface fa0/1
+ description HR-USERS
+ switchport mode access
+ switchport access vlan 10
+ switchport voice vlan 70
+ switchport port-security maximum 3
+interface fa0/2
+ description HR-USERS
+ switchport mode access
+ switchport access vlan 10
+interface fa0/3
+ description IT-PC01
+ switchport mode access
+ switchport access vlan 20
+interface fa0/4
+ description OPS-PC01
+ switchport mode access
+ switchport access vlan 40
+interface range fa0/1 - 4
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security mac-address sticky
+interface range fa0/2 - 4
+ switchport port-security maximum 1
+!
+interface range fa0/5 - 22 , gi0/1 - 2
+ description UNUSED-PARKING-PORT
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+!
+interface range fa0/23 - 24
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,70,99,999
+ switchport nonegotiate
+!
+interface vlan 99
+ description SWITCH-MANAGEMENT
+ ip address 10.10.99.11 255.255.255.0
+ip default-gateway 10.10.99.1
+!
+ip domain-name vertex.lab
+username netadmin privilege 15 secret &lt;password&gt;
+crypto key generate rsa
+ip ssh version 2            ! pending: ACCESS-01 still showed v1
+access-list 20 permit 10.10.20.0 0.0.0.255
+access-list 20 deny any
+line vty 0 15
+ login local
+ transport input ssh
+ access-class 20 in</pre></details>
+
+ <details><summary>ACCESS-02 and ACCESS-03 (floors 2 and 3, VTP clients)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>! ACCESS-02
+vtp domain VERTEX
+vtp version 2
+vtp mode client
+spanning-tree mode rapid-pvst
+interface range fa0/1 - 2
+ description FINANCE-USERS
+ switchport mode access
+ switchport access vlan 30
+interface fa0/3
+ description IT-PC02
+ switchport mode access
+ switchport access vlan 20
+ switchport voice vlan 70
+interface fa0/4
+ description OPS-PC02
+ switchport mode access
+ switchport access vlan 40
+interface range fa0/1 - 4
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security mac-address sticky
+interface fa0/3
+ switchport port-security maximum 3
+! Parking (fa0/5 - 22, gi0/1 - 2), trunks (fa0/23 - 24), SSH, VTY: as ACCESS-01
+interface vlan 99
+ ip address 10.10.99.12 255.255.255.0
+ip default-gateway 10.10.99.1
+
+! ACCESS-03
+vtp mode client
+interface fa0/1
+ description HR-PC03
+ switchport mode access
+ switchport access vlan 10
+interface fa0/2
+ description FIN-PC03
+ switchport mode access
+ switchport access vlan 30
+interface range fa0/3 - 4
+ description GUEST-USERS
+ switchport mode access
+ switchport access vlan 50
+interface range fa0/1 - 4
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security mac-address sticky
+interface vlan 99
+ ip address 10.10.99.13 255.255.255.0
+ip default-gateway 10.10.99.1</pre></details>
+
+ <details><summary>SPINE-01 and SPINE-02</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>! SPINE-01
+ip routing
+interface gi0/1
+ no switchport
+ ip address 10.255.0.2 255.255.255.252
+ ip ospf network point-to-point
+interface gi0/2
+ no switchport
+ ip address 10.255.0.6 255.255.255.252
+ ip ospf network point-to-point
+router ospf 1
+ router-id 10.255.255.1
+ network 10.255.0.0 0.0.0.3 area 0
+ network 10.255.0.4 0.0.0.3 area 0
+
+! SPINE-02
+ip routing
+interface gi0/1
+ no switchport
+ ip address 10.255.0.10 255.255.255.252
+ ip ospf network point-to-point
+interface gi0/2
+ no switchport
+ ip address 10.255.0.14 255.255.255.252
+ ip ospf network point-to-point
+router ospf 1
+ router-id 10.255.255.2
+ network 10.255.0.8 0.0.0.3 area 0
+ network 10.255.0.12 0.0.0.3 area 0</pre></details>
+
+ <details><summary>LEAF-01 (servers VLAN 60)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>ip routing
+vlan 60
+ name SERVERS
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 60
+interface vlan 60
+ ip address 10.10.60.1 255.255.255.0
+interface gi0/1
+ no switchport
+ ip address 10.255.0.1 255.255.255.252
+ ip ospf network point-to-point
+interface gi0/2
+ no switchport
+ ip address 10.255.0.9 255.255.255.252
+ ip ospf network point-to-point
+interface fa0/24
+ no switchport
+ ip address 10.255.0.18 255.255.255.252
+ ip ospf network point-to-point
+router ospf 1
+ router-id 10.255.255.11
+ passive-interface vlan 60
+ network 10.255.0.0 0.0.0.3 area 0
+ network 10.255.0.8 0.0.0.3 area 0
+ network 10.255.0.16 0.0.0.3 area 0
+ network 10.10.60.0 0.0.0.255 area 0</pre></details>
+
+ <details><summary>LEAF-02 (database VLAN 61)</summary>
+ <div class="copyrow"><span></span><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>ip routing
+vlan 61
+ name DATABASE
+interface fa0/1
+ switchport mode access
+ switchport access vlan 61
+interface vlan 61
+ ip address 10.10.61.1 255.255.255.0
+interface loopback 0
+ ip address 10.255.255.12 255.255.255.255
+interface gi0/1
+ no switchport
+ ip address 10.255.0.5 255.255.255.252
+ ip ospf network point-to-point
+interface gi0/2
+ no switchport
+ ip address 10.255.0.13 255.255.255.252
+ ip ospf network point-to-point
+interface fa0/24
+ no switchport
+ ip address 10.255.0.22 255.255.255.252
+ ip ospf network point-to-point
+router ospf 1
+ router-id 10.255.255.12
+ passive-interface vlan 61
+ network 10.255.0.4 0.0.0.3 area 0
+ network 10.255.0.12 0.0.0.3 area 0
+ network 10.255.0.20 0.0.0.3 area 0
+ network 10.10.61.0 0.0.0.255 area 0
+ network 10.255.255.12 0.0.0.0 area 0</pre></details>
+
+ <details><summary>Servers (Packet Tracer GUI settings)</summary>
+ <div class="scroll"><table class="stack"><thead><tr><th>Server</th><th>IP configuration</th><th>Services</th></tr></thead><tbody>
+  <tr><td>INFRA-SRV01</td><td>Static 10.10.60.10 / 255.255.255.0, gateway 10.10.60.1</td><td>DHCP on FastEthernet0: pools HR (start 10.10.10.100, gateway .1), IT, Finance, Operations, Guest (DNS 0.0.0.0), Voice; mask /24, 50 users, DNS 10.10.60.10. DNS on: A record app.vertex.lab → 10.10.60.20</td></tr>
+  <tr><td>APP-SRV01</td><td>Static 10.10.60.20 / 255.255.255.0, gateway 10.10.60.1</td><td>HTTP on (default Packet Tracer page)</td></tr>
+  <tr><td>DB-SRV01</td><td>Static 10.10.61.10 / 255.255.255.0, gateway 10.10.61.1</td><td>Ping target standing in for a database</td></tr>
+ </tbody></table></div></details>
+
+ <div class="copyrow"><h4>Verification commands</h4><button type="button" class="copy-btn" data-c>Copy</button></div>
+<pre>show cdp neighbors             show lldp neighbors
+show mac address-table dynamic show interfaces status
+show vlan brief                show vtp status
+show interfaces trunk          show interfaces fa0/23 switchport
+show spanning-tree vlan 10     show spanning-tree inconsistentports
+show etherchannel summary      show standby brief
+show port-security             show port-security address
+show access-lists              show ip interface brief
+show ip ospf neighbor          show ip ospf interface fa0/24
+show ip route                  show ip dhcp binding
+show ip ssh                    show running-config</pre>
+</div></section>
+
+<section class="band alt" id="glossary"><div class="in">
+ <header class="sec-head"><span class="sec-num">13</span><p class="sec-kicker">VERTEX CAMPUS / FULL FORMS</p><h2>Full forms of every abbreviation</h2></header>
+ <dl class="gl" id="gl"></dl>
+</div></section>
+
+
+</main>
+
+    <footer class="report-footer">
+      <div class="report-footer-in">
+        <p class="footer-note">Vertex Technologies is a fictional company created for this lab. All results come from Cisco Packet Tracer screenshots taken 10–14 December 2026 and the build notes kept alongside them. Configurations are reconstructed from those sources. Packet Tracer does not simulate every error counter or feature the way real hardware does.</p>
+        <div class="footer-row">
+          <p>© 2026 Milan Tej H D <span class="footer-alias">// MTHD</span></p>
+          <a href="/#projects" class="link">Back to all case files</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Enlarged screenshot">
+      <form method="dialog"><button type="submit" class="btn">Close</button></form>
+      <img alt="" />
+      <p></p>
+    </dialog>
+  </body>
+</html>

@@ -2,8 +2,17 @@ import { useState } from 'react'
 import { Section, Reveal } from './Section.jsx'
 import { projects } from '../data/resume.js'
 import { splitOnDot } from '../sections.js'
+import Icon from './Icons.jsx'
 
 const PRESENTATION = {
+  'Secure Campus Network with Leaf-Spine Data Center': {
+    code: 'NET-11',
+    type: 'Network infrastructure',
+    objective: 'Replace a flat, fragile office network with a segmented campus that recovers on its own, and prove it by breaking it on purpose.',
+    chain: ['Design', 'Build in stages', 'Break on purpose', 'Document'],
+    labels: ['Design', 'Build', 'Validation'],
+    report: '/projects/vertex-campus/',
+  },
   'Secure Authentication System': {
     code: 'AUTH-20',
     type: 'Application security',
@@ -27,7 +36,7 @@ const PRESENTATION = {
   },
 }
 
-const preferredOrder = ['Secure Authentication System', 'Automated Web Application Security Scanner']
+const preferredOrder = ['Secure Campus Network with Leaf-Spine Data Center', 'Secure Authentication System', 'Automated Web Application Security Scanner']
 const ordered = [...projects].sort((a, b) => {
   const ai = preferredOrder.indexOf(a.name)
   const bi = preferredOrder.indexOf(b.name)
@@ -112,6 +121,12 @@ export default function Projects() {
             <ul className="tech-list">
               {project.tech.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
+            {meta.report && (
+              <a href={meta.report} className="btn btn-solid dossier-report">
+                Read the full project report
+                <Icon name="arrow" size={18} />
+              </a>
+            )}
           </footer>
         </Reveal>
       </div>

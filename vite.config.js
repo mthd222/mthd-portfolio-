@@ -46,4 +46,13 @@ function resumeEditorPlugin() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), resumeEditorPlugin()],
+  build: {
+    rolldownOptions: {
+      // Each project report is its own static page beside the single-page portfolio.
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        vertexCampus: path.resolve(__dirname, 'projects/vertex-campus/index.html'),
+      },
+    },
+  },
 })

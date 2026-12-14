@@ -219,6 +219,27 @@
   },
   "projects": [
     {
+      "name": "Secure Campus Network with Leaf-Spine Data Center",
+      "tag": "Network Infrastructure Project · Dec 2026",
+      "severity": "HIGH",
+      "tech": [
+        "Cisco Packet Tracer",
+        "VLANs / 802.1Q",
+        "Rapid PVST+",
+        "LACP EtherChannel",
+        "HSRP",
+        "OSPF ECMP",
+        "Port Security",
+        "ACLs",
+        "SSH"
+      ],
+      "points": [
+        "Designed a three-tier campus (9 Cisco switches, 11 VLANs, 12 PCs, 2 IP phones) joined over OSPF area 0 to a routed leaf-spine data center for three servers, with one readable addressing rule (10.10.VLAN.0/24) across every subnet.",
+        "Built it in eleven tested stages: hardened 802.1Q trunks, per-VLAN Rapid PVST+ roots, LACP EtherChannel, HSRP gateways, sticky-MAC port security, BPDU and Root Guard, a guest-isolation ACL and SSH restricted to the IT subnet.",
+        "Survived 5 failure scenarios (uplink, root bridge, EtherChannel member, distribution switch, whole spine) without manual repair, and traced 11 real faults to a single root cause each, documented with full configs and hop-by-hop packet flows."
+      ]
+    },
+    {
       "name": "Automated Privacy Policy Detection & Real-Time Compliance Analysis System",
       "tag": "Final Year MCA Project · 2026",
       "severity": "CRITICAL",
